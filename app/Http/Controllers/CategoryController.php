@@ -15,6 +15,7 @@ class CategoryController extends Controller
 {
     public function index(Request $request): View|JsonResponse
     {
+        $this->authorize('viewAny', Category::class);
         $categories = Category::withCount('products')->orderBy('name');
 
         return $request->expectsJson()
@@ -24,11 +25,14 @@ class CategoryController extends Controller
 
     public function create(): View
     {
+        $this->authorize('create', Category::class);
+
         return view('categories.create');
     }
 
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('create', Category::class);
         $data = $this->validated($request);
         $data['active'] = $request->boolean('active');
         $category = Category::create($data);
@@ -40,6 +44,7 @@ class CategoryController extends Controller
 
     public function show(Category $category, Request $request): View|JsonResponse
     {
+        $this->authorize('view', $category);
         $category->load(['products.tags']);
 
         return $request->expectsJson()
@@ -49,11 +54,14 @@ class CategoryController extends Controller
 
     public function edit(Category $category): View
     {
+        $this->authorize('update', $category);
+
         return view('categories.edit', ['category' => $category]);
     }
 
     public function update(Request $request, Category $category): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $category);
         $data = $this->validated($request, $category);
         $data['active'] = $request->boolean('active');
         $category->update($data);
@@ -65,11 +73,33 @@ class CategoryController extends Controller
 
     public function destroy(Category $category, Request $request): RedirectResponse|JsonResponse
     {
-        $category->delete();
+        $this->authorize('delete', $category);
+
+        if ($category->products()->exists()) {
+            $category->update(['active' => false]);
+            $status = 'deactivated';
+            $message = 'Категорію деактивовано без видалення пов’язаних товарів.';
+        } else {
+            $category->delete();
+            $status = 'deleted';
+            $message = 'Категорію видалено.';
+        }
 
         return $request->expectsJson()
-            ? response()->json(['status' => 'deleted'])
-            : redirect()->route('categories.index')->with('success', 'Категорію видалено.');
+            ? response()->json(['status' => $status, 'message' => $message])
+            : redirect()->route('categories.index')->with('success', $message);
+    }
+
+    public function toggleActive(Category $category, Request $request): RedirectResponse|JsonResponse
+    {
+        $this->authorize('update', $category);
+        $category->update(['active' => ! $category->active]);
+
+        $message = $category->active ? 'Категорію активовано.' : 'Категорію деактивовано.';
+
+        return $request->expectsJson()
+            ? response()->json(['status' => 'updated', 'active' => $category->active, 'message' => $message])
+            : back()->with('success', $message);
     }
 
     private function validated(Request $request, ?Category $category = null): array

@@ -2,7 +2,7 @@ name: PHP CI Application
 
 on:
   push:
-    branches: [main, feature/blade-views-forms]
+    branches: [main, 'feature/**']
   pull_request:
     branches: [main]
 

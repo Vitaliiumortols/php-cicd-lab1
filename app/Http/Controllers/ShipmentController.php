@@ -16,6 +16,7 @@ class ShipmentController extends Controller
 {
     public function index(Request $request): View|JsonResponse
     {
+        $this->authorize('viewAny', Shipment::class);
         $shipments = Shipment::with('order.user:id,name')->latest();
 
         return $request->expectsJson()
@@ -25,6 +26,8 @@ class ShipmentController extends Controller
 
     public function create(Request $request): View
     {
+        $this->authorize('create', Shipment::class);
+
         return view('shipments.create', [
             'orders' => Order::doesntHave('shipment')->with('user:id,name')->latest()->get(),
             'selectedOrder' => $request->integer('order_id') ?: null,
@@ -33,6 +36,7 @@ class ShipmentController extends Controller
 
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('create', Shipment::class);
         $data = $this->validated($request);
         $order = Order::findOrFail($data['order_id']);
         unset($data['order_id']);
@@ -45,6 +49,7 @@ class ShipmentController extends Controller
 
     public function storeForOrder(Request $request, Order $order): RedirectResponse|JsonResponse
     {
+        $this->authorize('create', Shipment::class);
         $request->merge(['order_id' => $order->id]);
 
         return $this->store($request);
@@ -52,6 +57,7 @@ class ShipmentController extends Controller
 
     public function show(Shipment $shipment, Request $request): View|JsonResponse
     {
+        $this->authorize('view', $shipment);
         $shipment->load('order.user', 'order.items');
 
         return $request->expectsJson()
@@ -61,11 +67,14 @@ class ShipmentController extends Controller
 
     public function edit(Shipment $shipment): View
     {
+        $this->authorize('update', $shipment);
+
         return view('shipments.edit', ['shipment' => $shipment->load('order.user')]);
     }
 
     public function update(Request $request, Shipment $shipment): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $shipment);
         $data = $this->validated($request, $shipment);
         unset($data['order_id']);
         $shipment->update($data);
@@ -77,6 +86,7 @@ class ShipmentController extends Controller
 
     public function destroy(Shipment $shipment, Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('delete', $shipment);
         $shipment->delete();
 
         return $request->expectsJson()

@@ -27,12 +27,24 @@
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('catalog.*') ? 'active' : '' }}" href="{{ route('catalog.index') }}">Товари</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">Категорії</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('tags.*') ? 'active' : '' }}" href="{{ route('tags.index') }}">Теги</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Користувачі</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('carts.*') ? 'active' : '' }}" href="{{ route('carts.index') }}">Кошики</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}" href="{{ route('orders.index') }}">Замовлення</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('shipments.*') ? 'active' : '' }}" href="{{ route('shipments.index') }}">Доставки</a></li>
+                @can('view-admin-panel')
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">Категорії</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('tags.*') ? 'active' : '' }}" href="{{ route('tags.index') }}">Теги</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Користувачі</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('carts.*') ? 'active' : '' }}" href="{{ route('carts.index') }}">Кошики</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}" href="{{ route('orders.index') }}">Замовлення</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('shipments.*') ? 'active' : '' }}" href="{{ route('shipments.index') }}">Доставки</a></li>
+                @endcan
+            </ul>
+            <ul class="navbar-nav ms-3 border-start border-secondary ps-3">
+                @guest
+                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Увійти</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Реєстрація</a></li>
+                @endguest
+                @auth
+                    <li class="nav-item"><span class="nav-link text-info">{{ Auth::user()->name }} · {{ Auth::user()->role }}</span></li>
+                    <li class="nav-item"><form action="{{ route('logout') }}" method="POST">@csrf<button type="submit" class="btn btn-link nav-link">Вийти</button></form></li>
+                @endauth
             </ul>
         </div>
     </div>
@@ -50,6 +62,9 @@
             <strong>Форму не збережено.</strong> Виправте помилки нижче.
             <ul class="mb-0 mt-2">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
         </div>
+    @endif
+    @if (session('status'))
+        <div class="alert alert-info">{{ session('status') }}</div>
     @endif
     @yield('content')
 </main>

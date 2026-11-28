@@ -37,6 +37,7 @@ class Product extends AbstractEntity implements ExportableInterface
     }
 
     protected $fillable = [
+        'user_id',
         'category_id',
         'model_name',
         'color',
@@ -62,6 +63,11 @@ class Product extends AbstractEntity implements ExportableInterface
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function tags(): BelongsToMany

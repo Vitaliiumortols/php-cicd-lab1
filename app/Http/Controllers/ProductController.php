@@ -17,7 +17,22 @@ class ProductController extends Controller
 {
     public function index(Request $request): View|JsonResponse
     {
-        $query = Product::query()->with(['category:id,name', 'tags:id,name'])->latest('id');
+        $this->authorize('viewAny', Product::class);
+
+        $isAdmin = $request->user()?->isAdmin() === true;
+        $query = Product::query()
+            ->with([
+                'owner:id,name',
+                'category:id,name,active',
+                'tags' => fn ($builder) => $builder->select('tags.id', 'tags.name', 'tags.active')
+                    ->when(! $isAdmin, fn ($tags) => $tags->where('tags.active', true)),
+            ])
+            ->when(! $isAdmin, fn ($builder) => $builder
+                ->where('active', true)
+                ->where(fn ($products) => $products
+                    ->whereNull('category_id')
+                    ->orWhereHas('category', fn ($categories) => $categories->where('active', true))))
+            ->latest('id');
 
         if ($request->filled('search')) {
             $search = trim((string) $request->input('search'));
@@ -57,7 +72,9 @@ class ProductController extends Controller
 
         return view('catalog.index', [
             'items' => $query->paginate(10)->withQueryString(),
-            'categories' => Category::orderBy('name')->get(),
+            'categories' => Category::query()
+                ->when(! $isAdmin, fn ($builder) => $builder->where('active', true))
+                ->orderBy('name')->get(),
             'storageOptions' => Product::query()->distinct()->orderBy('storage_gb')->pluck('storage_gb'),
             'colorOptions' => Product::query()->distinct()->orderBy('color')->pluck('color'),
         ]);
@@ -65,19 +82,24 @@ class ProductController extends Controller
 
     public function create(): View
     {
+        $this->authorize('create', Product::class);
+
         return view('catalog.create', $this->formDictionaries());
     }
 
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('create', Product::class);
+
         $validated = $this->validated($request);
         $tags = $validated['tags'] ?? [];
         unset($validated['tags']);
         $validated['active'] = $request->boolean('active');
+        $validated['user_id'] = $request->user()->id;
 
         $product = Product::create($validated);
         $product->tags()->sync($tags);
-        $product->load(['category:id,name', 'tags:id,name']);
+        $product->load(['owner:id,name', 'category:id,name,active', 'tags:id,name,active']);
 
         if ($request->expectsJson()) {
             return response()->json(['status' => 'created', 'data' => $product], 201);
@@ -88,7 +110,14 @@ class ProductController extends Controller
 
     public function show(Product $product, Request $request): View|JsonResponse
     {
-        $product->load(['category:id,name', 'tags:id,name']);
+        $this->authorize('view', $product);
+        $isAdmin = $request->user()?->isAdmin() === true;
+        $product->load([
+            'owner:id,name',
+            'category:id,name,active',
+            'tags' => fn ($builder) => $builder->select('tags.id', 'tags.name', 'tags.active')
+                ->when(! $isAdmin, fn ($tags) => $tags->where('tags.active', true)),
+        ]);
 
         if ($request->expectsJson()) {
             return response()->json(['status' => 'success', 'data' => $product]);
@@ -99,6 +128,7 @@ class ProductController extends Controller
 
     public function edit(Product $product): View
     {
+        $this->authorize('update', $product);
         $product->load('tags:id');
 
         return view('catalog.edit', ['product' => $product] + $this->formDictionaries());
@@ -106,6 +136,8 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $product);
+
         $validated = $this->validated($request, $product);
         $tags = $validated['tags'] ?? [];
         unset($validated['tags']);
@@ -113,7 +145,7 @@ class ProductController extends Controller
 
         $product->update($validated);
         $product->tags()->sync($tags);
-        $product->load(['category:id,name', 'tags:id,name']);
+        $product->load(['owner:id,name', 'category:id,name,active', 'tags:id,name,active']);
 
         if ($request->expectsJson()) {
             return response()->json(['status' => 'updated', 'data' => $product]);
@@ -124,6 +156,8 @@ class ProductController extends Controller
 
     public function destroy(Product $product, Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('delete', $product);
+
         if ($product->reserved_qty > 0) {
             $message = 'Неможливо архівувати товар, доки для нього існує активний резерв.';
 
@@ -151,8 +185,16 @@ class ProductController extends Controller
 
     private function validated(Request $request, ?Product $product = null): array
     {
+        $activeOnly = fn ($query) => $query->where('active', true);
+        $categoryRule = Rule::exists('categories', 'id');
+        $tagRule = Rule::exists('tags', 'id');
+        if (! $request->user()?->isAdmin()) {
+            $categoryRule->where($activeOnly);
+            $tagRule->where($activeOnly);
+        }
+
         return $request->validate([
-            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
+            'category_id' => ['nullable', 'integer', $categoryRule],
             'model_name' => ['required', 'string', 'min:2', 'max:100'],
             'color' => ['required', 'string', 'min:2', 'max:50'],
             'storage_gb' => ['required', 'integer', 'min:64', 'max:2048'],
@@ -162,15 +204,17 @@ class ProductController extends Controller
             'reserved_qty' => ['nullable', 'integer', 'min:0', 'lte:stock_qty'],
             'active' => ['nullable', 'boolean'],
             'tags' => ['nullable', 'array'],
-            'tags.*' => ['integer', 'exists:tags,id'],
+            'tags.*' => ['integer', $tagRule],
         ]);
     }
 
     private function formDictionaries(): array
     {
+        $isAdmin = auth()->user()?->isAdmin() === true;
+
         return [
-            'categories' => Category::orderBy('name')->get(),
-            'tags' => Tag::orderBy('name')->get(),
+            'categories' => Category::query()->when(! $isAdmin, fn ($query) => $query->where('active', true))->orderBy('name')->get(),
+            'tags' => Tag::query()->when(! $isAdmin, fn ($query) => $query->where('active', true))->orderBy('name')->get(),
         ];
     }
 }

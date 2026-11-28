@@ -20,6 +20,12 @@ class InterfacePagesTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAs(User::factory()->create(['role' => 'admin', 'active' => true]));
+    }
+
     public function test_all_crud_pages_render_without_errors(): void
     {
         $category = Category::factory()->create();

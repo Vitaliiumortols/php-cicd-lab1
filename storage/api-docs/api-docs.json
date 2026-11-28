@@ -1,0 +1,488 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "iPhoneHub REST API",
+        "description": "Документація захищеного REST API лабораторної роботи №8",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000/api/v1",
+            "description": "Локальний сервер розробки"
+        }
+    ],
+    "paths": {
+        "/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Реєстрація користувача та отримання Bearer-токена",
+                "operationId": "5d4fa5d5607ed675ba93907e1fc94534",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password",
+                                    "password_confirmation"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Віталій Томенко"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "user@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Користувача створено, токен випущено"
+                    },
+                    "422": {
+                        "description": "Помилка валідації"
+                    }
+                }
+            }
+        },
+        "/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Автентифікація користувача та отримання Bearer-токена",
+                "operationId": "67d6d0fdd54fba132e1b6f55ca254183",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "user@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Успішний вхід: об’єкт user та token"
+                    },
+                    "422": {
+                        "description": "Невірні облікові дані або акаунт неактивний"
+                    }
+                }
+            }
+        },
+        "/logout": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Видалити поточний токен доступу",
+                "operationId": "28d48c13fca984400ac8de99f54ee13a",
+                "responses": {
+                    "200": {
+                        "description": "Вихід виконано"
+                    },
+                    "401": {
+                        "description": "Bearer-токен відсутній або недійсний"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/products": {
+            "get": {
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Отримати активні товари з пагінацією",
+                "operationId": "645256586450da9881e2fe9ed1024521",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "category_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Пагінований список ProductResource"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Створити товар від імені поточного користувача",
+                "operationId": "5c64e84cc4ad3cc8d4f458a2164932fa",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "model_name",
+                                    "sku",
+                                    "color",
+                                    "storage_gb",
+                                    "price_kop",
+                                    "stock_qty"
+                                ],
+                                "properties": {
+                                    "model_name": {
+                                        "type": "string",
+                                        "example": "iPhone 16 Pro"
+                                    },
+                                    "sku": {
+                                        "type": "string",
+                                        "example": "IPH-16-PRO-256"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "example": "Titanium"
+                                    },
+                                    "storage_gb": {
+                                        "type": "integer",
+                                        "example": 256
+                                    },
+                                    "price_kop": {
+                                        "type": "integer",
+                                        "example": 5499900
+                                    },
+                                    "stock_qty": {
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "category_id": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true
+                                    },
+                                    "tags": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            1,
+                                            2
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Товар створено"
+                    },
+                    "401": {
+                        "description": "Bearer-токен відсутній"
+                    },
+                    "422": {
+                        "description": "Помилка валідації"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/products/{product}": {
+            "get": {
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Отримати один товар",
+                "operationId": "241bc295b524ec593e8e064a315a16bc",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Дані товару",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Product"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Неактивний товар недоступний"
+                    },
+                    "404": {
+                        "description": "Товар не знайдено"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Оновити власний товар",
+                "operationId": "3206fd273f43786031a074b47898b1f2",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "model_name",
+                                    "sku",
+                                    "color",
+                                    "storage_gb",
+                                    "price_kop",
+                                    "stock_qty"
+                                ],
+                                "properties": {
+                                    "model_name": {
+                                        "type": "string",
+                                        "example": "iPhone 16 Pro Max"
+                                    },
+                                    "sku": {
+                                        "type": "string",
+                                        "example": "IPH-16-PM-256"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "example": "Black Titanium"
+                                    },
+                                    "storage_gb": {
+                                        "type": "integer",
+                                        "example": 256
+                                    },
+                                    "price_kop": {
+                                        "type": "integer",
+                                        "example": 5999900
+                                    },
+                                    "stock_qty": {
+                                        "type": "integer",
+                                        "example": 8
+                                    },
+                                    "category_id": {
+                                        "type": "integer",
+                                        "nullable": true
+                                    },
+                                    "tags": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Товар оновлено"
+                    },
+                    "401": {
+                        "description": "Bearer-токен відсутній"
+                    },
+                    "403": {
+                        "description": "Товар належить іншому користувачу"
+                    },
+                    "422": {
+                        "description": "Помилка валідації"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Видалити або архівувати власний товар",
+                "operationId": "ecc3c077082d71f707fd610da8e7a9a2",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Товар видалено або архівовано"
+                    },
+                    "401": {
+                        "description": "Bearer-токен відсутній"
+                    },
+                    "403": {
+                        "description": "Товар належить іншому користувачу"
+                    },
+                    "422": {
+                        "description": "Товар має активний резерв"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Product": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "model_name": {
+                        "type": "string",
+                        "example": "iPhone 16 Pro"
+                    },
+                    "sku": {
+                        "type": "string",
+                        "example": "IPH-16-PRO-256"
+                    },
+                    "color": {
+                        "type": "string",
+                        "example": "Titanium"
+                    },
+                    "storage_gb": {
+                        "type": "integer",
+                        "example": 256
+                    },
+                    "price": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 54999
+                    },
+                    "stock_qty": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "available_qty": {
+                        "type": "integer",
+                        "example": 8
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "owner_id": {
+                        "type": "integer",
+                        "example": 2
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "bearerFormat": "Sanctum token",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Auth"
+        },
+        {
+            "name": "Products",
+            "description": "Products"
+        }
+    ]
+}

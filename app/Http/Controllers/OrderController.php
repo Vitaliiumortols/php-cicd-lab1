@@ -21,6 +21,7 @@ class OrderController extends Controller
 
     public function index(Request $request): View|JsonResponse
     {
+        $this->authorize('viewAny', Order::class);
         $orders = Order::with(['user:id,name,email', 'shipment'])->withCount('items')->latest();
 
         return $request->expectsJson()
@@ -30,11 +31,14 @@ class OrderController extends Controller
 
     public function create(): View
     {
+        $this->authorize('create', Order::class);
+
         return view('orders.create', $this->formDictionaries());
     }
 
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('create', Order::class);
         $data = $this->validated($request);
         $checkoutKey = $data['checkout_key'] ?? (string) Str::uuid();
         $oldOrder = Order::where('checkout_key', $checkoutKey)->first();
@@ -70,6 +74,7 @@ class OrderController extends Controller
 
     public function show(Order $order, Request $request): View|JsonResponse
     {
+        $this->authorize('view', $order);
         $order->load(['user:id,name,email,phone', 'items.product', 'shipment']);
 
         return $request->expectsJson()
@@ -79,6 +84,7 @@ class OrderController extends Controller
 
     public function edit(Order $order): View
     {
+        $this->authorize('update', $order);
         $order->load('items');
 
         return view('orders.edit', ['order' => $order] + $this->formDictionaries());
@@ -86,6 +92,7 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $order);
         $data = $this->validated($request, $order);
 
         DB::transaction(function () use ($data, $order): void {
@@ -114,6 +121,7 @@ class OrderController extends Controller
 
     public function destroy(Order $order, Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('delete', $order);
         if ($order->status === 'completed' || in_array($order->shipment?->status, ['shipped', 'in_transit', 'delivered'], true)) {
             $message = 'Відправлене або завершене замовлення не можна скасувати через звичайний CRUD.';
 

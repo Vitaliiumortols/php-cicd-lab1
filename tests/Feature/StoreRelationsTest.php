@@ -18,6 +18,12 @@ class StoreRelationsTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAs(User::factory()->create(['role' => 'admin', 'active' => true]));
+    }
+
     public function test_user_has_one_cart_and_many_orders(): void
     {
         $user = User::factory()->create();
