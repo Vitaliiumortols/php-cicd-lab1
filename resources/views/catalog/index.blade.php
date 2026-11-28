@@ -3,7 +3,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
     <div><h1 class="page-heading mb-1">Каталог товарів</h1><p class="text-muted mb-0">Керування моделями, категоріями та тегами</p></div>
-    <a href="{{ route('catalog.create') }}" class="btn btn-primary">Додати товар</a>
+    @can('create', App\Models\Product::class)<a href="{{ route('catalog.create') }}" class="btn btn-primary">Додати товар</a>@endcan
 </div>
 <div class="card mb-3"><div class="card-body">
     <form method="GET" class="row g-2">
@@ -31,7 +31,7 @@
                 <td class="money">{{ number_format($item->price_kop / 100, 2, ',', ' ') }} грн</td>
                 <td>{{ $item->availableQty() }} / {{ $item->stock_qty }}</td>
                 <td><span class="badge {{ $item->active ? 'text-bg-success' : 'text-bg-secondary' }}">{{ $item->active ? 'Активний' : 'Вимкнений' }}</span></td>
-                <td><div class="actions"><a class="btn btn-sm btn-outline-info" href="{{ route('catalog.show', $item) }}">Перегляд</a><a class="btn btn-sm btn-outline-warning" href="{{ route('catalog.edit', $item) }}">Редагувати</a>@include('partials.delete-button', ['action' => route('catalog.destroy', $item)])</div></td>
+                <td><div class="actions"><a class="btn btn-sm btn-outline-info" href="{{ route('catalog.show', $item) }}">Перегляд</a>@can('update', $item)<a class="btn btn-sm btn-outline-warning" href="{{ route('catalog.edit', $item) }}">Редагувати</a>@endcan @can('delete', $item)@include('partials.delete-button', ['action' => route('catalog.destroy', $item)])@endcan</div></td>
             </tr>
         @empty
             <tr><td colspan="8" class="text-center text-muted py-5">Товарів не знайдено.</td></tr>

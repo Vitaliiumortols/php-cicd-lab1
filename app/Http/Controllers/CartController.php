@@ -18,6 +18,7 @@ class CartController extends Controller
 {
     public function index(Request $request): View|JsonResponse
     {
+        $this->authorize('viewAny', Cart::class);
         $carts = Cart::with('user:id,name,email')->withCount('items')->latest('id');
 
         return $request->expectsJson()
@@ -27,11 +28,14 @@ class CartController extends Controller
 
     public function create(): View
     {
+        $this->authorize('create', Cart::class);
+
         return view('carts.create', ['users' => User::doesntHave('cart')->orderBy('name')->get()]);
     }
 
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('create', Cart::class);
         $cart = Cart::create($this->validated($request));
 
         return $request->expectsJson()
@@ -41,6 +45,7 @@ class CartController extends Controller
 
     public function show(Cart $cart, Request $request): View|JsonResponse
     {
+        $this->authorize('view', $cart);
         $cart->load(['user:id,name,email', 'items.product.tags']);
 
         if ($request->expectsJson()) {
@@ -55,6 +60,8 @@ class CartController extends Controller
 
     public function edit(Cart $cart): View
     {
+        $this->authorize('update', $cart);
+
         return view('carts.edit', [
             'cart' => $cart,
             'users' => User::whereDoesntHave('cart')->orWhere('id', $cart->user_id)->orderBy('name')->get(),
@@ -63,6 +70,7 @@ class CartController extends Controller
 
     public function update(Request $request, Cart $cart): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $cart);
         $cart->update($this->validated($request, $cart));
 
         return $request->expectsJson()
@@ -72,6 +80,7 @@ class CartController extends Controller
 
     public function destroy(Cart $cart, Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('delete', $cart);
         $cart->delete();
 
         return $request->expectsJson()
@@ -81,6 +90,7 @@ class CartController extends Controller
 
     public function addItem(Request $request, Cart $cart): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $cart);
         $data = $request->validate([
             'product_id' => ['required', 'integer', 'exists:products,id'],
             'quantity' => ['required', 'integer', 'min:1', 'max:99'],
@@ -105,6 +115,7 @@ class CartController extends Controller
 
     public function removeItem(Cart $cart, CartItem $cartItem, Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $cart);
         abort_unless($cartItem->cart_id === $cart->id, 404);
         $cartItem->delete();
 

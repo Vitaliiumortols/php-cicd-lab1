@@ -15,6 +15,7 @@ class UserController extends Controller
 {
     public function index(Request $request): View|JsonResponse
     {
+        $this->authorize('viewAny', User::class);
         $users = User::withCount('orders')->with('cart:id,user_id,status')->orderBy('name');
 
         return $request->expectsJson()
@@ -24,11 +25,14 @@ class UserController extends Controller
 
     public function create(): View
     {
+        $this->authorize('create', User::class);
+
         return view('users.create');
     }
 
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('create', User::class);
         $data = $this->validated($request);
         $data['active'] = $request->boolean('active');
         $user = User::create($data);
@@ -40,6 +44,7 @@ class UserController extends Controller
 
     public function show(User $user, Request $request): View|JsonResponse
     {
+        $this->authorize('view', $user);
         $user->load(['cart.items.product', 'orders.items', 'orders.shipment']);
 
         return $request->expectsJson()
@@ -49,11 +54,14 @@ class UserController extends Controller
 
     public function edit(User $user): View
     {
+        $this->authorize('update', $user);
+
         return view('users.edit', ['user' => $user]);
     }
 
     public function update(Request $request, User $user): RedirectResponse|JsonResponse
     {
+        $this->authorize('update', $user);
         $data = $this->validated($request, $user);
         if (empty($data['password'])) {
             unset($data['password']);
@@ -68,6 +76,8 @@ class UserController extends Controller
 
     public function destroy(User $user, Request $request): RedirectResponse|JsonResponse
     {
+        $this->authorize('delete', $user);
+        abort_if($request->user()->is($user), 422, 'Адміністратор не може видалити власний обліковий запис.');
         if ($user->orders()->exists()) {
             $user->update(['active' => false]);
             $message = 'Користувача деактивовано, історію замовлень збережено.';

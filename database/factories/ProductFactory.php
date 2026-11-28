@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProductFactory extends Factory
@@ -13,6 +14,7 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
+            'user_id' => User::factory(),
             'category_id' => Category::factory(),
             'model_name' => fake()->randomElement(['iPhone 13', 'iPhone 14', 'iPhone 15', 'iPhone 16', 'iPhone 16 Pro']),
             'color' => fake()->randomElement(['Black', 'White', 'Blue', 'Pink', 'Titanium']),

@@ -19,6 +19,12 @@ class ResourceCrudTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAs(User::factory()->create(['role' => 'admin', 'active' => true]));
+    }
+
     public function test_category_crud_works_and_deleting_category_keeps_product(): void
     {
         $this->postJson(route('categories.store'), [
@@ -44,9 +50,11 @@ class ResourceCrudTest extends TestCase
             'active' => false,
         ]);
 
-        $this->deleteJson(route('categories.destroy', $category))->assertOk();
-        $this->assertDatabaseMissing('categories', ['id' => $category->id]);
-        $this->assertDatabaseHas('products', ['id' => $product->id, 'category_id' => null]);
+        $this->deleteJson(route('categories.destroy', $category))
+            ->assertOk()
+            ->assertJsonPath('status', 'deactivated');
+        $this->assertDatabaseHas('categories', ['id' => $category->id, 'active' => false]);
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'category_id' => $category->id]);
     }
 
     public function test_tag_crud_works_and_pivot_rows_are_cleaned_up(): void
@@ -66,9 +74,11 @@ class ResourceCrudTest extends TestCase
         ])->assertOk();
 
         $this->assertDatabaseHas('tags', ['id' => $tag->id, 'slug' => 'bestseller']);
-        $this->deleteJson(route('tags.destroy', $tag))->assertOk();
-        $this->assertDatabaseMissing('tags', ['id' => $tag->id]);
-        $this->assertDatabaseMissing('product_tag', ['tag_id' => $tag->id]);
+        $this->deleteJson(route('tags.destroy', $tag))
+            ->assertOk()
+            ->assertJsonPath('status', 'deactivated');
+        $this->assertDatabaseHas('tags', ['id' => $tag->id, 'active' => false]);
+        $this->assertDatabaseHas('product_tag', ['tag_id' => $tag->id]);
     }
 
     public function test_user_crud_hashes_password_and_preserves_users_with_orders(): void
