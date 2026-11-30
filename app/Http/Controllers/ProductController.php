@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Data\ProductData;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Tag;
+use App\Services\ProductService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,6 +17,8 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    public function __construct(private readonly ProductService $products) {}
+
     public function index(Request $request): View|JsonResponse
     {
         $this->authorize('viewAny', Product::class);
@@ -91,15 +95,11 @@ class ProductController extends Controller
     {
         $this->authorize('create', Product::class);
 
-        $validated = $this->validated($request);
-        $tags = $validated['tags'] ?? [];
-        unset($validated['tags']);
-        $validated['active'] = $request->boolean('active');
-        $validated['user_id'] = $request->user()->id;
-
-        $product = Product::create($validated);
-        $product->tags()->sync($tags);
-        $product->load(['owner:id,name', 'category:id,name,active', 'tags:id,name,active']);
+        $data = ProductData::fromValidated(
+            $this->validated($request),
+            $request->boolean('active'),
+        );
+        $product = $this->products->create($data, $request->user());
 
         if ($request->expectsJson()) {
             return response()->json(['status' => 'created', 'data' => $product], 201);
@@ -138,14 +138,11 @@ class ProductController extends Controller
     {
         $this->authorize('update', $product);
 
-        $validated = $this->validated($request, $product);
-        $tags = $validated['tags'] ?? [];
-        unset($validated['tags']);
-        $validated['active'] = $request->boolean('active');
-
-        $product->update($validated);
-        $product->tags()->sync($tags);
-        $product->load(['owner:id,name', 'category:id,name,active', 'tags:id,name,active']);
+        $data = ProductData::fromValidated(
+            $this->validated($request, $product),
+            $request->boolean('active'),
+        );
+        $product = $this->products->update($product, $data);
 
         if ($request->expectsJson()) {
             return response()->json(['status' => 'updated', 'data' => $product]);

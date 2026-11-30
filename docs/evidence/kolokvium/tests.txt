@@ -1,0 +1,95 @@
+PASS  Tests\Unit\CalculatorTest
+  ✓ add
+  ✓ subtract
+  ✓ multiply
+
+   PASS  Tests\Unit\DataProcessorTest
+  ✓ sum natural numbers
+  ✓ last three words
+  ✓ shuffle keeps all words
+
+   PASS  Tests\Unit\EntityServiceTest
+  ✓ available quantity
+  ✓ discount
+  ✓ invalid discount
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Unit\OopPatternsTest
+  ✓ singleton returns same instance
+  ✓ factory creates product and exports json                             0.01s
+  ✓ group can add search and remove student
+  ✓ worker hierarchy calculates salary
+  ✓ square matrix calculations
+
+   PASS  Tests\Unit\ProductDataTest
+  ✓ product data is typed and readonly                                   0.01s
+
+   PASS  Tests\Feature\CatalogViewTest
+  ✓ index page displays entities and actions                             0.17s
+  ✓ create form validates input and keeps old values                     0.01s
+  ✓ html form creates product and syncs tags                             0.01s
+  ✓ edit uses put and delete removes product                             0.02s
+  ✓ forms render csrf tokens and method spoofing fields                  0.02s
+  ✓ catalog filters by projected product attributes                      0.01s
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                        0.01s
+
+   PASS  Tests\Feature\InterfacePagesTest
+  ✓ all crud pages render without errors                                 0.07s
+
+   PASS  Tests\Feature\ProductAccessTest
+  ✓ product list is available as json                                    0.01s
+  ✓ one database product can be found                                    0.01s
+  ✓ unknown product returns 404                                          0.01s
+  ✓ json request creates real database product                           0.01s
+  ✓ category is optional as designed in lab two                          0.01s
+  ✓ validation errors are returned                                       0.01s
+
+   PASS  Tests\Feature\ProductApiSecurityTest
+  ✓ api registration returns sanctum token                               0.01s
+  ✓ unauthenticated user cannot create product                           0.01s
+  ✓ manager creates owned product and receives resource contract         0.02s
+  ✓ buyer cannot create update or delete products                        0.02s
+  ✓ user cannot update or delete another users product                   0.01s
+  ✓ admin can update another users product                               0.01s
+  ✓ inactive user cannot login or use existing api token                 0.01s
+  ✓ guest is redirected to login when accessing create page              0.01s
+  ✓ authenticated user cannot edit another users product via web         0.01s
+  ✓ admin can disable category without deleting it                       0.02s
+  ✓ inactive category is not offered to manager                          0.01s
+
+   PASS  Tests\Feature\ProductDatabaseTest
+  ✓ can fetch products with relations                                    0.01s
+  ✓ can create product with category and tags                            0.01s
+  ✓ update uses sync for tags                                            0.01s
+
+   PASS  Tests\Feature\ProductServiceTest
+  ✓ service creates product and syncs many to many tags atomically       0.01s
+  ✓ transaction rolls back product when tag sync fails                   0.01s
+
+   PASS  Tests\Feature\ResourceCrudTest
+  ✓ category crud works and deleting category keeps product              0.01s
+  ✓ tag crud works and pivot rows are cleaned up                         0.02s
+  ✓ user crud hashes password and preserves users with orders            0.02s
+  ✓ cart crud and item management work                                   0.02s
+  ✓ order cancellation releases reservation once and keeps history       0.02s
+  ✓ product with order history is archived and reserved product is prot… 0.02s
+  ✓ shipment crud works for one to one order relation                    0.01s
+
+   PASS  Tests\Feature\SentryConfigurationTest
+  ✓ sentry is disabled in testing environment                            0.01s
+
+   PASS  Tests\Feature\StoreRelationsTest
+  ✓ user has one cart and many orders                                    0.01s
+  ✓ order has only one shipment                                          0.01s
+  ✓ order route creates snapshot and reserves stock                      0.01s
+
+   PASS  Tests\Feature\WebAuthenticationTest
+  ✓ user can register login and logout with session rotation             0.01s
+  ✓ guest and authenticated navigation states are different              0.01s
+
+  Tests:    59 passed (238 assertions)
+  Duration: 0.84s

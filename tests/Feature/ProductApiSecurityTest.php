@@ -37,9 +37,9 @@ class ProductApiSecurityTest extends TestCase
             ->assertUnauthorized();
     }
 
-    public function test_authenticated_user_creates_owned_product_and_receives_resource_contract(): void
+    public function test_manager_creates_owned_product_and_receives_resource_contract(): void
     {
-        $user = User::factory()->create(['role' => 'buyer', 'active' => true]);
+        $user = User::factory()->create(['role' => 'manager', 'active' => true]);
         $category = Category::factory()->create(['active' => true]);
         $tags = Tag::factory()->count(2)->create(['active' => true]);
         Sanctum::actingAs($user);
@@ -49,12 +49,36 @@ class ProductApiSecurityTest extends TestCase
             ->assertJsonPath('data.owner_id', $user->id)
             ->assertJsonPath('data.category.id', $category->id)
             ->assertJsonCount(2, 'data.tags')
-            ->assertJsonMissingPath('data.password');
+            ->assertJsonMissingPath('data.password')
+            ->assertJsonMissingPath('data.price_kop')
+            ->assertJsonMissingPath('data.user_id')
+            ->assertJsonMissingPath('data.tags.0.pivot');
 
         $this->assertDatabaseHas('products', [
             'sku' => 'IPH-LAB8-256',
             'user_id' => $user->id,
         ]);
+    }
+
+    public function test_buyer_cannot_create_update_or_delete_products(): void
+    {
+        $buyer = User::factory()->create(['role' => 'buyer', 'active' => true]);
+        $product = Product::factory()->create(['user_id' => $buyer->id]);
+        Sanctum::actingAs($buyer);
+
+        $this->postJson('/api/v1/products', $this->payload($product->category))
+            ->assertForbidden();
+        $this->putJson("/api/v1/products/{$product->id}", $this->payload($product->category))
+            ->assertForbidden();
+        $this->deleteJson("/api/v1/products/{$product->id}")
+            ->assertForbidden();
+
+        $this->actingAs($buyer)
+            ->get(route('catalog.index'))
+            ->assertOk()
+            ->assertDontSee('Додати товар')
+            ->assertDontSee(route('catalog.edit', $product), false);
+        $this->get(route('catalog.create'))->assertForbidden();
     }
 
     public function test_user_cannot_update_or_delete_another_users_product(): void
@@ -138,13 +162,13 @@ class ProductApiSecurityTest extends TestCase
         $this->actingAs($admin)->get(route('catalog.index'))->assertSee('Товар вимкненої категорії');
     }
 
-    public function test_inactive_category_is_not_offered_to_regular_user(): void
+    public function test_inactive_category_is_not_offered_to_manager(): void
     {
-        $buyer = User::factory()->create(['role' => 'buyer', 'active' => true]);
+        $manager = User::factory()->create(['role' => 'manager', 'active' => true]);
         Category::factory()->create(['name' => 'Вимкнена категорія', 'active' => false]);
         Category::factory()->create(['name' => 'Активна категорія', 'active' => true]);
 
-        $this->actingAs($buyer)
+        $this->actingAs($manager)
             ->get(route('catalog.create'))
             ->assertOk()
             ->assertSee('Активна категорія')

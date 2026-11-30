@@ -29,12 +29,12 @@ class ProductPolicy
 
     public function create(User $user): bool
     {
-        return $user->active;
+        return $user->active && $user->isManagerOrAdmin();
     }
 
     public function update(User $user, Product $product): bool
     {
-        return $user->active && $product->user_id === $user->id;
+        return $user->active && $user->isManagerOrAdmin();
     }
 
     public function delete(User $user, Product $product): bool

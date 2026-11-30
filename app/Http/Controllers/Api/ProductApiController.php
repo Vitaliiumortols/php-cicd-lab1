@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
+use App\Data\ProductData;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
+use App\Services\ProductService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -15,6 +17,8 @@ use OpenApi\Attributes as OA;
 
 class ProductApiController extends Controller
 {
+    public function __construct(private readonly ProductService $products) {}
+
     #[OA\Get(
         path: '/products',
         summary: 'Отримати активні товари з пагінацією',
@@ -78,7 +82,7 @@ class ProductApiController extends Controller
 
     #[OA\Post(
         path: '/products',
-        summary: 'Створити товар від імені поточного користувача',
+        summary: 'Створити товар (менеджер або адміністратор)',
         security: [['bearerAuth' => []]],
         tags: ['Products'],
         requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
@@ -97,29 +101,27 @@ class ProductApiController extends Controller
         responses: [
             new OA\Response(response: 201, description: 'Товар створено'),
             new OA\Response(response: 401, description: 'Bearer-токен відсутній'),
+            new OA\Response(response: 403, description: 'Недостатньо прав для керування товарами'),
             new OA\Response(response: 422, description: 'Помилка валідації'),
         ],
     )]
     public function store(Request $request): JsonResponse
     {
         $this->authorize('create', Product::class);
-        $validated = $this->validated($request);
-        $tags = $validated['tags'] ?? [];
-        unset($validated['tags']);
-        $validated['user_id'] = $request->user()->id;
-        $validated['active'] = $request->boolean('active', true);
+        $data = ProductData::fromValidated(
+            $this->validated($request),
+            $request->boolean('active', true),
+        );
+        $product = $this->products->create($data, $request->user());
 
-        $product = Product::create($validated);
-        $product->tags()->sync($tags);
-
-        return (new ProductResource($product->load(['owner:id,name', 'category:id,name,active', 'tags:id,name,active'])))
+        return (new ProductResource($product))
             ->response()
             ->setStatusCode(201);
     }
 
     #[OA\Put(
         path: '/products/{product}',
-        summary: 'Оновити власний товар',
+        summary: 'Оновити товар (менеджер або адміністратор)',
         security: [['bearerAuth' => []]],
         tags: ['Products'],
         parameters: [new OA\Parameter(name: 'product', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
@@ -139,34 +141,32 @@ class ProductApiController extends Controller
         responses: [
             new OA\Response(response: 200, description: 'Товар оновлено'),
             new OA\Response(response: 401, description: 'Bearer-токен відсутній'),
-            new OA\Response(response: 403, description: 'Товар належить іншому користувачу'),
+            new OA\Response(response: 403, description: 'Недостатньо прав для керування товарами'),
             new OA\Response(response: 422, description: 'Помилка валідації'),
         ],
     )]
     public function update(Request $request, Product $product): ProductResource
     {
         $this->authorize('update', $product);
-        $validated = $this->validated($request, $product);
-        $tags = $validated['tags'] ?? [];
-        unset($validated['tags']);
-        $validated['active'] = $request->boolean('active', $product->active);
+        $data = ProductData::fromValidated(
+            $this->validated($request, $product),
+            $request->boolean('active', $product->active),
+        );
+        $product = $this->products->update($product, $data);
 
-        $product->update($validated);
-        $product->tags()->sync($tags);
-
-        return new ProductResource($product->load(['owner:id,name', 'category:id,name,active', 'tags:id,name,active']));
+        return new ProductResource($product);
     }
 
     #[OA\Delete(
         path: '/products/{product}',
-        summary: 'Видалити або архівувати власний товар',
+        summary: 'Видалити або архівувати товар (менеджер або адміністратор)',
         security: [['bearerAuth' => []]],
         tags: ['Products'],
         parameters: [new OA\Parameter(name: 'product', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
         responses: [
             new OA\Response(response: 200, description: 'Товар видалено або архівовано'),
             new OA\Response(response: 401, description: 'Bearer-токен відсутній'),
-            new OA\Response(response: 403, description: 'Товар належить іншому користувачу'),
+            new OA\Response(response: 403, description: 'Недостатньо прав для керування товарами'),
             new OA\Response(response: 422, description: 'Товар має активний резерв'),
         ],
     )]

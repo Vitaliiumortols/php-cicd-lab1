@@ -2,38 +2,19 @@
 
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HealthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WebAuthController;
-use App\Models\Cart;
-use App\Models\Category;
-use App\Models\Order;
-use App\Models\Product;
-use App\Models\Shipment;
-use App\Models\Tag;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    $isAdmin = auth()->user()?->isAdmin() === true;
+Route::get('/', HomeController::class)->name('home');
 
-    return view('home', [
-        'counts' => [
-            'products' => Product::query()->when(! $isAdmin, fn ($query) => $query->where('active', true))->count(),
-            'categories' => Category::query()->when(! $isAdmin, fn ($query) => $query->where('active', true))->count(),
-            'tags' => Tag::query()->when(! $isAdmin, fn ($query) => $query->where('active', true))->count(),
-            'users' => $isAdmin ? User::count() : null,
-            'carts' => $isAdmin ? Cart::count() : null,
-            'orders' => $isAdmin ? Order::count() : null,
-            'shipments' => $isAdmin ? Shipment::count() : null,
-        ],
-    ]);
-})->name('home');
-
-Route::get('/health', fn () => response()->json(['status' => 'OK']));
+Route::get('/health', HealthController::class)->name('health');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [WebAuthController::class, 'showLoginForm'])->name('login');

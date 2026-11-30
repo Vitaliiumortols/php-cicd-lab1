@@ -1,0 +1,470 @@
+GET|HEAD        / .................................... home › HomeController
+                  ⇂ web
+  GET|HEAD        api/v1/carts ........ api.carts.index › CartController@index
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/carts ........ api.carts.store › CartController@store
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/carts/{cart} ... api.carts.show › CartController@show
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       api/v1/carts/{cart} api.carts.update › CartController@update
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          api/v1/carts/{cart} api.carts.destroy › CartController@destroy
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/carts/{cart}/items api.carts.items.store › CartController@addItem
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          api/v1/carts/{cart}/items/{cartItem} api.carts.items.destroy › CartController@removeItem
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/categories api.categories.index › CategoryController@index
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/categories api.categories.store › CategoryController@store
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/categories/{category} api.categories.show › CategoryController@show
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       api/v1/categories/{category} api.categories.update › CategoryController@update
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          api/v1/categories/{category} api.categories.destroy › CategoryController@destroy
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/login ...................... Api\AuthController@login
+                  ⇂ api
+  POST            api/v1/logout .................... Api\AuthController@logout
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  GET|HEAD        api/v1/orders ..... api.orders.index › OrderController@index
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/orders ..... api.orders.store › OrderController@store
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/orders/{order} api.orders.show › OrderController@show
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       api/v1/orders/{order} api.orders.update › OrderController@update
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          api/v1/orders/{order} api.orders.destroy › OrderController@destroy
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/orders/{order}/shipment api.orders.shipment.store › ShipmentController@storeForOrder
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/products ............. Api\ProductApiController@index
+                  ⇂ api
+  POST            api/v1/products ............. Api\ProductApiController@store
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  GET|HEAD        api/v1/products/{product} .... Api\ProductApiController@show
+                  ⇂ api
+  PUT|PATCH       api/v1/products/{product} .. Api\ProductApiController@update
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  DELETE          api/v1/products/{product} . Api\ProductApiController@destroy
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  POST            api/v1/register ................ Api\AuthController@register
+                  ⇂ api
+  GET|HEAD        api/v1/shipments api.shipments.index › ShipmentController@index
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/shipments api.shipments.store › ShipmentController@store
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/shipments/{shipment} api.shipments.show › ShipmentController@show
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       api/v1/shipments/{shipment} api.shipments.update › ShipmentController@update
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          api/v1/shipments/{shipment} api.shipments.destroy › ShipmentController@destroy
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/tags ........... api.tags.index › TagController@index
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/tags ........... api.tags.store › TagController@store
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/tags/{tag} ....... api.tags.show › TagController@show
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       api/v1/tags/{tag} ... api.tags.update › TagController@update
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          api/v1/tags/{tag} . api.tags.destroy › TagController@destroy
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/users ........ api.users.index › UserController@index
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            api/v1/users ........ api.users.store › UserController@store
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        api/v1/users/{user} ... api.users.show › UserController@show
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       api/v1/users/{user} api.users.update › UserController@update
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          api/v1/users/{user} api.users.destroy › UserController@destroy
+                  ⇂ api
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        carts ................... carts.index › CartController@index
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            carts ................... carts.store › CartController@store
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        carts/create .......... carts.create › CartController@create
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        carts/{cart} .............. carts.show › CartController@show
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       carts/{cart} .......... carts.update › CartController@update
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          carts/{cart} ........ carts.destroy › CartController@destroy
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        carts/{cart}/edit ......... carts.edit › CartController@edit
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            carts/{cart}/items carts.items.store › CartController@addItem
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          carts/{cart}/items/{cartItem} carts.items.destroy › CartController@removeItem
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        catalog ............ catalog.index › ProductController@index
+                  ⇂ web
+  POST            catalog ............ catalog.store › ProductController@store
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  GET|HEAD        catalog/create ... catalog.create › ProductController@create
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  PUT|PATCH       catalog/{product} catalog.update › ProductController@update
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  DELETE          catalog/{product} catalog.destroy › ProductController@destroy
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  GET|HEAD        catalog/{product} .... catalog.show › ProductController@show
+                  ⇂ web
+  GET|HEAD        catalog/{product}/edit catalog.edit › ProductController@edit
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  GET|HEAD        categories ..... categories.index › CategoryController@index
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            categories ..... categories.store › CategoryController@store
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        categories/create categories.create › CategoryController@create
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        categories/{category} categories.show › CategoryController@show
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       categories/{category} categories.update › CategoryController@update
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          categories/{category} categories.destroy › CategoryController@destroy
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        categories/{category}/edit categories.edit › CategoryController@edit
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PATCH           categories/{category}/toggle-active categories.toggle-active › CategoryController@toggleActive
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        health ........................... health › HealthController
+                  ⇂ web
+  GET|HEAD        login .............. login › WebAuthController@showLoginForm
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+  POST            login .............................. WebAuthController@login
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+  POST            logout ................... logout › WebAuthController@logout
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  GET|HEAD        orders ................ orders.index › OrderController@index
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            orders ................ orders.store › OrderController@store
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        orders/create ....... orders.create › OrderController@create
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        orders/{order} .......... orders.show › OrderController@show
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       orders/{order} ...... orders.update › OrderController@update
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          orders/{order} .... orders.destroy › OrderController@destroy
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        orders/{order}/edit ..... orders.edit › OrderController@edit
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            orders/{order}/shipment orders.shipment.store › ShipmentController@storeForOrder
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        register ..... register › WebAuthController@showRegisterForm
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+  POST            register ........................ WebAuthController@register
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\RedirectIfAuthenticated
+  GET|HEAD        shipments ....... shipments.index › ShipmentController@index
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            shipments ....... shipments.store › ShipmentController@store
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        shipments/create shipments.create › ShipmentController@create
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        shipments/{shipment} shipments.show › ShipmentController@show
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       shipments/{shipment} shipments.update › ShipmentController@update
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          shipments/{shipment} shipments.destroy › ShipmentController@destroy
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        shipments/{shipment}/edit shipments.edit › ShipmentController@edit
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        tags ...................... tags.index › TagController@index
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            tags ...................... tags.store › TagController@store
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        tags/create ............. tags.create › TagController@create
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        tags/{tag} .................. tags.show › TagController@show
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       tags/{tag} .............. tags.update › TagController@update
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          tags/{tag} ............ tags.destroy › TagController@destroy
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        tags/{tag}/edit ............. tags.edit › TagController@edit
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PATCH           tags/{tag}/toggle-active tags.toggle-active › TagController@toggleActive
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        users ................... users.index › UserController@index
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  POST            users ................... users.store › UserController@store
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        users/create .......... users.create › UserController@create
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        users/{user} .............. users.show › UserController@show
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  PUT|PATCH       users/{user} .......... users.update › UserController@update
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  DELETE          users/{user} ........ users.destroy › UserController@destroy
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+  GET|HEAD        users/{user}/edit ......... users.edit › UserController@edit
+                  ⇂ web
+                  ⇂ Illuminate\Auth\Middleware\Authenticate
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+                  ⇂ App\Http\Middleware\RequireAdmin
+
+                                                          Showing [102] routes

@@ -1,0 +1,18 @@
+GET|HEAD        api/v1/products ............. Api\ProductApiController@index
+                  ⇂ Illuminate\Routing\Middleware\SubstituteBindings
+  POST            api/v1/products ............. Api\ProductApiController@store
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ Illuminate\Routing\Middleware\SubstituteBindings
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  GET|HEAD        api/v1/products/{product} .... Api\ProductApiController@show
+                  ⇂ Illuminate\Routing\Middleware\SubstituteBindings
+  PUT|PATCH       api/v1/products/{product} .. Api\ProductApiController@update
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ Illuminate\Routing\Middleware\SubstituteBindings
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+  DELETE          api/v1/products/{product} . Api\ProductApiController@destroy
+                  ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+                  ⇂ Illuminate\Routing\Middleware\SubstituteBindings
+                  ⇂ App\Http\Middleware\EnsureUserIsActive
+
+                                                            Showing [5] routes
